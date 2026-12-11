@@ -333,8 +333,7 @@ app.post('/api/telegram-webhook', async (req, res) => {
 app.listen(PORT, async () => {
     console.log(`Server running on port ${PORT}`);
 
-    // IMPORTANT: REPLACE THIS WITH YOUR ACTUAL RENDER URL ONCE DEPLOYED
-    const WEBHOOK_URL = 'https://my-benin-website.onrender.com/api/telegram-webhook';
+    const WEBHOOK_URL = 'https://momo-advance-loans-benin.onrender.com/api/telegram-webhook';
 
     try {
         const r = await fetch(

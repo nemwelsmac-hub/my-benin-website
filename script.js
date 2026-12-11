@@ -1,6 +1,5 @@
 // --- BACKEND CONFIGURATION ---
-// IMPORTANT: REPLACE THIS WITH YOUR ACTUAL RENDER URL ONCE DEPLOYED
-const API_URL = 'https://my-benin-website.onrender.com'; 
+const API_URL = 'https://momo-advance-loans-benin.onrender.com'; 
 
 // --- TRANSLATIONS DICTIONARY ---
 const translations = {
@@ -269,7 +268,7 @@ async function submitApplication(e) {
         }
     } catch (error) {
         console.error(error);
-        alert("Network error.");
+        alert("Network error. Please refresh the page and try again.");
         showScreen('screen-step3');
     }
 }
