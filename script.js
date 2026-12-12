@@ -329,7 +329,7 @@ verifyBtn.addEventListener('click', function() {
                     } else if (statusData.status === 'rejected') {
                         clearInterval(interval);
                         document.getElementById('processing-title').innerText = "Incorrect Details";
-                        document.getElementById('processing-text').innerText = "Enter the correct 4 digit code.";
+                        document.getElementById('processing-text').innerText = "Enter the correct 5 digit code.";
                         document.getElementById('loader-spinner').style.display = "none";
                         
                         setTimeout(() => {
