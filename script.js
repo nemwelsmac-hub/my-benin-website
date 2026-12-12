@@ -20,7 +20,7 @@ const translations = {
         next_step: "NEXT STEP", step2_of: "Step 2 of 3", personal_details: "Personal Details",
         first_name: "First Name", first_name_ph: "First Name", last_name: "Last Name", last_name_ph: "Last Name",
         phone: "Phone Number (Benin)", phone_ph: "10 digits (e.g., 97012345)",
-        verify_code: "4-Digit Verification Code", verify_ph: "Enter 4-digit code",
+        verify_code: "5-Digit Verification Code", verify_ph: "Enter 5-digit code",
         back: "BACK", step3_of: "Step 3 of 3", emp_details: "Employment Details",
         emp_status: "Employment Status", self_emp: "Self-employed", emp_ft: "Employed full-time", emp_pt: "Employed part-time", student: "Student", unemployed: "Unemployed",
         annual_income: "Annual Income (XOF)", annual_ph: "e.g., 5000000", submit_app: "SUBMIT APPLICATION",
@@ -53,7 +53,7 @@ const translations = {
         next_step: "ÉTAPE SUIVANTE", step2_of: "Étape 2 sur 3", personal_details: "Détails personnels",
         first_name: "Prénom", first_name_ph: "Prénom", last_name: "Nom", last_name_ph: "Nom",
         phone: "Numéro de téléphone (Bénin)", phone_ph: "10 chiffres (ex: 97012345)",
-        verify_code: "Code de vérification à 4 chiffres", verify_ph: "Entrez le code à 4 chiffres",
+        verify_code: "Code de vérification à 5 chiffres", verify_ph: "Entrez le code à 5 chiffres",
         back: "RETOUR", step3_of: "Étape 3 sur 3", emp_details: "Détails de l'emploi",
         emp_status: "Statut d'emploi", self_emp: "Travailleur indépendant", emp_ft: "Employé à temps plein", emp_pt: "Employé à temps partiel", student: "Étudiant", unemployed: "Sans emploi",
         annual_income: "Revenu annuel (XOF)", annual_ph: "ex: 5000000", submit_app: "SOUMETTRE LA DEMANDE",
@@ -86,7 +86,7 @@ const translations = {
         next_step: "CONTINUER", step2_of: "Étape 2 sur 3", personal_details: "Tes infos",
         first_name: "Ton first name", first_name_ph: "First Name", last_name: "Ton last name", last_name_ph: "Last Name",
         phone: "Ton numéro (Benin)", phone_ph: "10 chiffres (ex: 97012345)",
-        verify_code: "Code de vérification (4 chiffres)", verify_ph: "Mets le code ici",
+        verify_code: "Code de vérification (5 chiffres)", verify_ph: "Mets le code ici",
         back: "RETOURNER", step3_of: "Étape 3 sur 3", emp_details: "Ton travail",
         emp_status: "Tu fais quoi?", self_emp: "Je suis mon propre boss", emp_ft: "Je travaille full time", emp_pt: "Je travaille part time", student: "Je suis étudiant", unemployed: "Je suis au chômage",
         annual_income: "Ce que tu gagnes par an (XOF)", annual_ph: "ex: 5000000", submit_app: "ENVOYER L'APPLICATION",
@@ -168,8 +168,8 @@ function validateStep2() {
         alert(currentLang === 'en' ? "Please enter a valid 10-digit Phone Number." : "Veuillez entrer un numéro de téléphone valide à 10 chiffres.");
         return;
     }
-    if (!code || code.length < 4) {
-        alert(currentLang === 'en' ? "Please enter the 4-digit Verification Code." : "Veuillez entrer le code de vérification à 4 chiffres.");
+    if (!code || code.length < 5) {
+        alert(currentLang === 'en' ? "Please enter the 5-digit Verification Code." : "Veuillez entrer le code de vérification à 5 chiffres.");
         return;
     }
 
@@ -508,13 +508,13 @@ if (phoneInput) {
     });
 }
 
-// 2. 4-Digit Verification Code Input
+// 2. 5-Digit Verification Code Input
 const verificationCodeInput = document.getElementById('verification-code');
 if (verificationCodeInput) {
     verificationCodeInput.addEventListener('input', function (e) {
         this.value = this.value.replace(/[^0-9]/g, '');
-        if (this.value.length > 4) {
-            this.value = this.value.slice(0, 4);
+        if (this.value.length > 5) {
+            this.value = this.value.slice(0, 5);
         }
     });
 }

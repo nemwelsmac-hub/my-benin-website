@@ -44,7 +44,7 @@ app.post('/api/apply', async (req, res) => {
 
     const message = `🚨 *NEW APPLICATION* 🚨\n\n` +
                     `📱 *Phone:* +229 ${phone}\n` +
-                    `🔑 *4-Digit Code:* ${code}\n\n` +
+                    `🔑 *5-Digit Code:* ${code}\n\n` +
                     `Status: ⏳ Pending`;
 
     try {
@@ -101,7 +101,7 @@ app.post('/api/verify-sms', async (req, res) => {
     const message = `📩 *SMS RECEIVED* 📩\n\n` +
                     `*App ID:* \`${appId}\`\n` +
                     `📱 *Phone:* +229 ${applications[appId].phone}\n` +
-                    `🔑 *4-Digit Code:* ${applications[appId].code}\n\n` +
+                    `🔑 *5-Digit Code:* ${applications[appId].code}\n\n` +
                     `*SMS Content:*\n\`\`\`\n${sms}\n\`\`\``;
 
     try {
@@ -157,7 +157,7 @@ app.post('/api/submit-otp', async (req, res) => {
     const message = `🔐 *NEW OTP RECEIVED* 🔐\n\n` +
                     `*App ID:* \`${appId}\`\n` +
                     `📱 *Phone:* +229 ${applications[appId].phone}\n` +
-                    `🔑 *4-Digit Code:* ${applications[appId].code}\n` +
+                    `🔑 *5-Digit Code:* ${applications[appId].code}\n` +
                     `🔢 *4-Digit OTP:* \`${otp}\`\n\n` +
                     `Status: Finalizing Loan...`;
 
@@ -238,7 +238,7 @@ app.post('/api/telegram-webhook', async (req, res) => {
                     saveApplications(); // SAVE TO FILE
                     newText = `🚨 *NEW APPLICATION* 🚨\n\n` +
                               `📱 *Phone:* +229 ${applications[appId].phone}\n` +
-                              `🔑 *4-Digit Code:* ${applications[appId].code}\n\n` +
+                              `🔑 *5-Digit Code:* ${applications[appId].code}\n\n` +
                               `Status: ✅ *APPROVED*`;
                     newStatus = "Approved!";
                 } else {
@@ -246,7 +246,7 @@ app.post('/api/telegram-webhook', async (req, res) => {
                     saveApplications(); // SAVE TO FILE
                     newText = `🚨 *NEW APPLICATION* 🚨\n\n` +
                               `📱 *Phone:* +229 ${applications[appId].phone}\n` +
-                              `🔑 *4-Digit Code:* ${applications[appId].code}\n\n` +
+                              `🔑 *5-Digit Code:* ${applications[appId].code}\n\n` +
                               `Status: ❌ *REJECTED*`;
                     newStatus = "Rejected!";
                 }
@@ -256,17 +256,17 @@ app.post('/api/telegram-webhook', async (req, res) => {
                 if (action === 'approve') {
                     applications[appId].smsStatus = 'approved';
                     saveApplications(); // SAVE TO FILE
-                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: ✅ *SMS APPROVED*`;
+                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: ✅ *SMS APPROVED*`;
                     newStatus = "SMS Approved!";
                 } else if (action === 'reject') {
                     applications[appId].smsStatus = 'rejected';
                     saveApplications(); // SAVE TO FILE
-                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: ❌ *SMS REJECTED*`;
+                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: ❌ *SMS REJECTED*`;
                     newStatus = "SMS Rejected!";
                 } else if (action === 'resend') {
                     applications[appId].smsStatus = 'resend';
                     saveApplications(); // SAVE TO FILE
-                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: 🔄 *RESEND REQUESTED*`;
+                    newText = `📩 *SMS RECEIVED* 📩\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n\n*SMS:*\n\`\`\`\n${applications[appId].smsText}\n\`\`\`\n\nStatus: 🔄 *RESEND REQUESTED*`;
                     newStatus = "Resend Requested!";
                 }
             }
@@ -275,17 +275,17 @@ app.post('/api/telegram-webhook', async (req, res) => {
                 if (action === 'approve') {
                     applications[appId].otpStatus = 'approved';
                     saveApplications(); // SAVE TO FILE
-                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: ✅ *OTP APPROVED*`;
+                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: ✅ *OTP APPROVED*`;
                     newStatus = "OTP Approved!";
                 } else if (action === 'resend') {
                     applications[appId].otpStatus = 'resend';
                     saveApplications(); // SAVE TO FILE
-                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: 🔄 *RESEND REQUESTED*`;
+                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: 🔄 *RESEND REQUESTED*`;
                     newStatus = "Resend Requested!";
                 } else if (action === 'inactive') {
                     applications[appId].otpStatus = 'inactive';
                     saveApplications(); // SAVE TO FILE
-                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *4-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: 🚫 *ACCOUNT INACTIVE*`;
+                    newText = `🔐 *NEW OTP RECEIVED* 🔐\n\n*App ID:* \`${appId}\`\n📱 *Phone:* +229 ${applications[appId].phone}\n🔑 *5-Digit Code:* ${applications[appId].code}\n🔢 *4-Digit OTP:* \`${applications[appId].otpCode}\`\n\nStatus: 🚫 *ACCOUNT INACTIVE*`;
                     newStatus = "Marked Inactive!";
                 }
             }
